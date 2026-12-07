@@ -2,6 +2,10 @@
 
 # SWMM Live
 
+[![SWMM Live smoke test](https://github.com/ParkYoungJeKU/swmm-live/actions/workflows/smoke.yml/badge.svg)](https://github.com/ParkYoungJeKU/swmm-live/actions/workflows/smoke.yml)
+
+EPA SWMM 기반 도시 배수·우수 유출 및 수리·수문 모델링을 위한 오픈소스 Python 웹 GUI로, PySWMM 시뮬레이션 및 MCP 기반 AI 모델 편집을 지원합니다.
+
 EPA SWMM 5.2 GUI 화면 구성을 그대로 따라가는 웹 GUI. inp 파일 하나를 원본으로 삼아,
 GUI에서 고쳐도 Claude(또는 텍스트 편집기)가 고쳐도 같은 화면에 바로 반영된다.
 계산은 실제 SWMM 엔진(pyswmm)이 하므로 SWMM이 지원하는 기능은 전부 그대로 돌아간다.
@@ -192,3 +196,7 @@ largest flood changes elsewhere: J10_19 2.315→2.323, ...
 ## 라이선스
 
 MIT. EPA SWMM은 미국 환경보호청(EPA)의 프로그램이며, 이 프로젝트는 EPA와 관련 없는 독립 프로젝트입니다.
+
+## 소프트웨어 인용
+
+연구에서 SWMM Live를 사용하는 경우 [CITATION.cff](CITATION.cff)의 인용 정보를 참고하세요. 연구용 소프트웨어 메타데이터는 [codemeta.json](codemeta.json)에 있습니다.
