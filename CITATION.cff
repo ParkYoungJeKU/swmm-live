@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "SWMM Live: An AI-Integrated Web Interface for EPA SWMM"
+type: software
+authors:
+  - family-names: Park
+    given-names: YoungJe
+repository-code: "https://github.com/ParkYoungJeKU/swmm-live"
+license: MIT
+abstract: "Open-source Python web GUI for EPA SWMM urban drainage and stormwater modeling, with PySWMM simulation, hydraulic visualization, and AI-assisted editing via MCP and Claude Code."
+keywords:
+  - EPA SWMM
+  - PySWMM
+  - stormwater
+  - urban drainage
+  - hydrology
+  - hydraulics
+  - water resources
+  - simulation
+  - web GUI
+  - MCP
+  - AI agent
+  - Claude Code
