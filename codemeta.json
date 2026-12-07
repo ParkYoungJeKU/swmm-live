@@ -1,0 +1,39 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "SWMM Live: An AI-Integrated Web Interface for EPA SWMM",
+  "description": "Open-source Python web GUI for EPA SWMM urban drainage and stormwater modeling, with PySWMM simulation, hydraulic visualization, and AI-assisted editing via MCP and Claude Code.",
+  "codeRepository": "https://github.com/ParkYoungJeKU/swmm-live",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "programmingLanguage": [
+    "Python",
+    "JavaScript"
+  ],
+  "runtimePlatform": "Python 3.12",
+  "operatingSystem": [
+    "macOS",
+    "Windows",
+    "Linux"
+  ],
+  "keywords": [
+    "EPA SWMM",
+    "PySWMM",
+    "stormwater",
+    "urban drainage",
+    "hydrology",
+    "hydraulics",
+    "water resources",
+    "simulation",
+    "web GUI",
+    "MCP",
+    "AI agent",
+    "Claude Code"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "YoungJe",
+      "familyName": "Park"
+    }
+  ]
+}
