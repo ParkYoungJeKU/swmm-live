@@ -2,6 +2,10 @@
 
 # SWMM Live
 
+[![SWMM Live smoke test](https://github.com/ParkYoungJeKU/swmm-live/actions/workflows/smoke.yml/badge.svg)](https://github.com/ParkYoungJeKU/swmm-live/actions/workflows/smoke.yml)
+
+Open-source Python web GUI for EPA SWMM urban drainage and stormwater modeling, with PySWMM simulation, hydraulic visualization, and AI-assisted editing via MCP and Claude Code.
+
 A live web GUI for EPA SWMM that you and an AI agent (Claude) edit together.
 
 ## Demo
@@ -54,7 +58,7 @@ Open http://localhost:8765 in your browser. Keep the server terminal open. VS Co
 
 ### Troubleshooting
 
-- Apple Silicon: SWMM Toolkit 0.17.0 produced invalid dylib signatures in the tested environment; the requirements pin 0.16.0 on macOS ARM64.
+- Apple Silicon: SWMM Toolkit 0.17.0 produced invalid dylib signatures in the tested environment; the requirements pin 0.16.0 across supported platforms.
 - Missing modules (Plotly, NetworkX, matplotlib): install all dependencies using the virtual environment's Python and `python -m pip install -r requirements.txt`.
 - Blank map: run `python check_environment.py`, restart the server and hard-refresh the browser.
 - Run `python smoke_test.py` in the virtual environment to verify simulation and HTTP endpoints. CI covers macOS, Windows and Linux; actual Windows and Intel Mac GUI operation still needs confirmation.
@@ -141,3 +145,7 @@ Context cost for "resize one pipe and check the effect" on a 400-node model (tok
 
 MIT. EPA SWMM is developed by the U.S. Environmental Protection Agency. This is an independent open-source
 project and is not affiliated with or endorsed by the EPA.
+
+## Citing SWMM Live
+
+Please use the software citation metadata in [CITATION.cff](CITATION.cff) when referencing this project. Machine-readable research software metadata is available in [codemeta.json](codemeta.json).
