@@ -1,0 +1,13 @@
+# Python 3.12; keep SWMM Toolkit pinned to avoid the macOS ARM64 0.17.0 signature failure.
+swmm-toolkit==0.16.0
+pyswmm==2.2.0
+swmm-api==0.4.76
+networkx==3.7
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+shapely==2.2.0
+geopandas==1.2.1
+plotly==7.2.0
+mcp==2.3.0

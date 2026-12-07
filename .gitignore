@@ -7,3 +7,7 @@ __pycache__/
 .DS_Store
 .venv/
 venv/
+
+.venv*/
+*.py[cod]
+.mcp.json

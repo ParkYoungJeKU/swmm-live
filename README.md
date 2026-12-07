@@ -4,7 +4,19 @@
 
 A live web GUI for EPA SWMM that you and an AI agent (Claude) edit together.
 
-<!-- Demo GIF goes here: ask Claude to resize a pipe, watch the map recolor -->
+## Demo
+
+![SWMM Live flow visualization](docs/demo.gif)
+
+[Watch or download the MP4 recording](docs/demo.mp4)
+
+![SWMM Live screenshot](docs/screenshot.webp)
+
+## System architecture
+
+![SWMM Live architecture](docs/pipeline.svg)
+
+To visualize results, run the simulation and select **Map → Themes → Links → Flow** or **Nodes → Depth/Head**. Use the time slider or Animator to explore results. The raw `[MAP]` INP section is not the thematic map settings panel.
 
 SWMM Live mirrors the layout of the EPA SWMM 5.2 desktop GUI in the browser. One `.inp` file is the single
 source of truth: whether you edit in the GUI or Claude edits through its tools, the model is saved, re-run
@@ -19,18 +31,39 @@ with the real SWMM engine (pyswmm), and the map, graphs and reports update withi
 
 ## Quick start
 
+Python 3.12 is recommended. Run commands from the project directory.
+
+### macOS (Apple Silicon / Intel)
+
 ```bash
-pip install swmm-api pyswmm plotly mcp
-python make_example.py          # sample model (skip if you have your own .inp)
-python server.py example.inp    # open http://localhost:8765
+brew install python@3.12
+bash setup_mac.sh
+.venv/bin/python server.py example.inp
 ```
 
-In VS Code: Command Palette → **Simple Browser: Show** → `http://localhost:8765`, with Claude Code in the side panel.
-Use `--no-autorun` for manual runs only (F5), like desktop SWMM.
+### Windows (x64)
+
+Install Python 3.12 x64 with the Python Launcher from [python.org](https://www.python.org/downloads/).
+
+```bat
+setup_windows.bat
+.venv\Scripts\python.exe server.py example.inp
+```
+
+For PowerShell, use `.\setup_windows.bat` and `.\.venv\Scripts\python.exe`.
+
+Open http://localhost:8765 in your browser. Keep the server terminal open. VS Code Simple Browser is optional. Use `--no-autorun` for manual runs (F5).
+
+### Troubleshooting
+
+- Apple Silicon: SWMM Toolkit 0.17.0 produced invalid dylib signatures in the tested environment; the requirements pin 0.16.0 on macOS ARM64.
+- Missing modules (Plotly, NetworkX, matplotlib): install all dependencies using the virtual environment's Python and `python -m pip install -r requirements.txt`.
+- Blank map: run `python check_environment.py`, restart the server and hard-refresh the browser.
+- Run `python smoke_test.py` in the virtual environment to verify simulation and HTTP endpoints. CI covers macOS, Windows and Linux; actual Windows and Intel Mac GUI operation still needs confirmation.
 
 ## Using it with Claude
 
-Start `server.py`, then register the MCP server from the project folder:
+Activate the project's virtual environment before launching Claude Code. Start `server.py`, then register the MCP server from the project folder:
 
 ```bash
 claude mcp add --scope project swmm-live -- python mcp_server.py

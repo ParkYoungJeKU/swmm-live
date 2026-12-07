@@ -1043,7 +1043,6 @@ async function refresh(force) {
     $("#sbAuto").textContent = st.autorun ? "Auto-Run: On" : "Auto-Run: Off";
     if (st.loadError) toast("Input error: " + st.loadError, true, 5000);
     if (!force && st.version === S.version) return;
-    S.version = st.version;
     S.model = await api.get("model");
     S.meta = st.sim.state === "running" ? S.meta : await api.get("results/meta").catch(() => null);
     S.varCache = {};
@@ -1052,10 +1051,13 @@ async function refresh(force) {
     $("#sbOffsets").textContent = `Offsets: ${cap(S.model.offsets.toLowerCase())}`;
     if (S.sel && !selExists(S.sel)) { S.sel = null; store.set("sel", null); }
     renderTree(); fillThemeSelects(); fillTimeControls();
-    await loadThemeData(); drawMap();
+    await loadThemeData();
+    if (typeof Plotly === "undefined") throw new Error("Plotly failed to load. Check server dependencies and reload the page.");
+    drawMap();
+    S.version = st.version;
     const pw = $("#propwin"); if (pw.style.display !== "none" && !pw.querySelector("input,select")) loadProps();
     for (const w of WINS.values()) if (w.refresh) try { await w.refresh(); } catch (e) {}
-  } catch (e) { $("#sbRun b").textContent = "Server disconnected"; $("#sbRun").className = "err"; }
+  } catch (e) { $("#sbRun b").textContent = "Refresh failed"; $("#sbRun").className = "err"; console.error("SWMM Live refresh failed:", e); toast(e.message || String(e), true, 5000); }
   finally { refreshing = false; }
 }
 function selExists(sel) {

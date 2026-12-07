@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">SWMM Live architecture and simulation pipeline</title>
+<desc id="desc">Browser GUI and Claude Code through MCP communicate with the local server. The shared INP model is monitored for external edits and processed by the SWMM engine. Simulation results return to the server.</desc>
+<defs>
+ <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse"><path d="M0 0 L12 6 L0 12 Z" fill="#52677e"/></marker>
+ <marker id="blue" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse"><path d="M0 0 L12 6 L0 12 Z" fill="#2878c8"/></marker>
+ <style>
+ text{font-family:Arial,Helvetica,sans-serif;fill:#18324d} .head{font-size:20px;font-weight:700} .sub{font-size:14px;fill:#52677e} .label{font-size:13px;font-weight:600;fill:#52677e} .edge{fill:none;stroke:#52677e;stroke-width:2;marker-end:url(#arrow);stroke-linejoin:round} .both{marker-start:url(#arrow)} .sim{stroke:#2878c8;marker-end:url(#blue)} .dash{stroke-dasharray:6 5}
+ </style>
+</defs>
+<rect x="1" y="1" width="1198" height="798" rx="20" fill="#f7fafc" stroke="#d9e4ed"/>
+<text x="36" y="43" font-size="27" font-weight="700">SWMM Live</text>
+<text x="36" y="67" class="sub">Local architecture · shared model · simulation and feedback</text>
+<rect x="36" y="86" width="1128" height="142" rx="12" fill="#eaf0f6"/>
+<text x="54" y="108" class="label">USER INTERFACES</text>
+<g text-anchor="middle">
+ <rect x="60" y="123" width="280" height="84" rx="10" fill="#fff" stroke="#9db6ce"/>
+ <text x="200" y="161" class="head">Browser GUI</text><text x="200" y="185" class="sub">Map · properties · plots · reports</text>
+ <rect x="460" y="123" width="280" height="84" rx="10" fill="#fff" stroke="#9db6ce"/>
+ <text x="600" y="161" class="head">Claude Code</text><text x="600" y="185" class="sub">Query · edit · run · selection</text>
+ <rect x="860" y="123" width="280" height="84" rx="10" fill="#fff" stroke="#9db6ce"/>
+ <text x="1000" y="161" class="head">Text editor</text><text x="1000" y="185" class="sub">Direct INP file edits</text>
+ <rect x="460" y="267" width="280" height="64" rx="9" fill="#fff" stroke="#9db6ce"/>
+ <text x="600" y="295" class="head">MCP adapter</text><text x="600" y="317" class="sub">mcp_server.py · 6 tools</text>
+ <rect x="420" y="385" width="360" height="100" rx="10" fill="#dcebfa" stroke="#2878c8" stroke-width="1.8"/>
+ <text x="600" y="418" class="head">Local HTTP server</text><text x="600" y="442" class="sub">server.py · localhost:8765</text><text x="600" y="464" class="sub">agent.py · swmm-api · Plotly assets</text>
+ <rect x="860" y="385" width="280" height="100" rx="10" fill="#fff5df" stroke="#c49a44" stroke-width="1.5"/>
+ <text x="1000" y="431" class="head">Shared model (.inp)</text><text x="1000" y="455" class="sub">Single source of truth</text>
+ <rect x="420" y="550" width="360" height="84" rx="10" fill="#e2f3ed" stroke="#38977b" stroke-width="1.5"/>
+ <text x="600" y="588" class="head">EPA SWMM engine</text><text x="600" y="612" class="sub">PySWMM · SWMM Toolkit</text>
+ <rect x="420" y="690" width="360" height="74" rx="10" fill="#fff" stroke="#9db6ce"/>
+ <text x="600" y="723" class="head">Simulation outputs</text><text x="600" y="747" class="sub">.rpt summary · .out time series</text>
+</g>
+<path d="M200 207 V412 H420" class="edge both"/>
+<text x="216" y="306" class="label">HTTP / JSON</text>
+<path d="M600 207 V267" class="edge both"/>
+<path d="M600 331 V385" class="edge both"/>
+<text x="616" y="361" class="label">HTTP / JSON</text>
+<path d="M1000 207 V385" class="edge"/>
+<text x="1015" y="305" class="label">Edit / save</text>
+<path d="M780 414 H860" class="edge both"/>
+<text x="820" y="401" text-anchor="middle" class="label">Read / write</text>
+<path d="M860 464 H780" class="edge dash"/>
+<text x="820" y="504" text-anchor="middle" class="label">File watcher</text>
+<path d="M600 485 V550" class="edge sim"/>
+<text x="616" y="521" class="label">Run / auto-run</text>
+<path d="M1000 485 V592 H780" class="edge"/>
+<text x="903" y="580" text-anchor="middle" class="label">Model input</text>
+<path d="M600 634 V690" class="edge sim"/>
+<path d="M420 727 H300 V458 H420" class="edge sim"/>
+<text x="284" y="582" text-anchor="end" class="label">Results feedback</text>
+<text x="284" y="603" text-anchor="end" class="sub">Map · KPIs · plots</text>
+<text x="36" y="785" class="sub">Solid: data / requests     ·     Dashed: file-change detection     ·     Blue: simulation and results</text>
+</svg>

@@ -19,6 +19,12 @@ from datetime import datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
+# Check native imports in a subprocess before loading them in the server.
+if __name__ == "__main__":
+    from check_environment import check
+    if not check():
+        raise SystemExit(1)
+
 warnings.filterwarnings("ignore")
 
 from swmm_api import SwmmInput, read_out_file, read_rpt_file

@@ -6,22 +6,125 @@ EPA SWMM 5.2 GUI 화면 구성을 그대로 따라가는 웹 GUI. inp 파일 하
 GUI에서 고쳐도 Claude(또는 텍스트 편집기)가 고쳐도 같은 화면에 바로 반영된다.
 계산은 실제 SWMM 엔진(pyswmm)이 하므로 SWMM이 지원하는 기능은 전부 그대로 돌아간다.
 
+## 실행 영상
+
+![관망 유량 시각화 시연](docs/demo.gif)
+
+[MP4 영상 보기 또는 다운로드](docs/demo.mp4)
+
+## Screenshots
+
+![SWMM Live 실행 화면 — 관망, 상태 보고서, 시계열 및 종단도](docs/screenshot.webp)
+
+예제 관망의 실제 시뮬레이션 실행 화면: 관망 지도, Status Report, Time Series Plot, Profile Plot.
+
+### 결과 색상 표시 (Thematic Map)
+
+시뮬레이션 실행 후 왼쪽 패널의 **Map → Themes**에서 Nodes의 Depth/Head/Flooding 또는 Links의 Flow/Velocity/Capacity 등을 선택합니다.
+Time Period 및 Animator로 시간별 결과를 확인하고, 범례를 클릭해 색상 구간을 변경할 수 있습니다.
+
+**Project Details – All Sections**의 `[MAP]`은 색상 설정 메뉴가 아니라 INP 원문 섹션입니다.
+회색 섹션은 현재 모델에 없으며, `[MAP]` 전용 그래픽 설정창은 아직 제공하지 않습니다.
+
+## System Architecture
+
+![SWMM Live architecture and simulation pipeline](docs/pipeline.svg)
+
+GUI와 Claude Code는 로컬 HTTP 서버를 통해 동일한 INP 모델을 편집합니다.
+외부 편집은 파일 변경 감시로 반영되며, PySWMM의 실제 시뮬레이션 결과는 서버를 통해 관망, 보고서, 그래프 및 MCP 응답에 반영됩니다.
+
 ## 설치와 실행
 
+Python 3.12를 권장합니다. 프로젝트 루트(서버 파일이 있는 폴더)에서 실행합니다.
+macOS Apple Silicon에서 Python 3.12와 SWMM Toolkit 0.16.0 조합의 엔진 로딩 및 서버 실행을 확인했습니다.
+Windows x64 및 Intel Mac은 해당 버전의 공식 wheel이 제공되지만 실제 GUI 실행 검증은 아직 필요합니다.
+Linux x64에서도 예제 시뮬레이션과 HTTP API를 검증했습니다.
+
+### macOS (Apple Silicon / Intel)
+
+Homebrew가 설치되어 있다면:
+
 ```bash
-pip install swmm-api pyswmm plotly mcp
-python make_example.py              # 예제 모델 (본인 inp가 있으면 생략)
-python server.py example.inp        # http://localhost:8765
+brew install python@3.12
+bash setup_mac.sh
+.venv/bin/python server.py example.inp
 ```
 
-VS Code에서는 명령 팔레트 → **Simple Browser: Show** → `http://localhost:8765`.
-옆 패널의 Claude Code에 수정을 요청하면 inp 저장 → 자동 재실행 → 화면 갱신이 일어난다.
-`--no-autorun`을 주면 SWMM처럼 수동 실행(F5)만 한다.
+직접 설치하려면:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install -r requirements.txt
+python -m pip check
+python check_environment.py
+python server.py example.inp
+```
+
+### Windows (x64)
+
+[Python 공식 다운로드](https://www.python.org/downloads/)에서 Python 3.12 x64와 Python Launcher를 설치합니다.
+PowerShell 또는 명령 프롬프트에서 프로젝트 폴더를 열고 실행합니다.
+
+```bat
+setup_windows.bat
+.venv\Scripts\python.exe server.py example.inp
+```
+
+PowerShell에서는 스크립트 실행 시 `.\setup_windows.bat`를 사용합니다.
+직접 설치하는 경우:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip setuptools wheel
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe check_environment.py
+.\.venv\Scripts\python.exe server.py example.inp
+```
+
+가상환경 활성화 없이 전용 Python을 실행하므로 PowerShell 실행 정책을 변경할 필요가 없습니다.
+
+### GUI 접속 및 조작
+
+서버가 실행되면 Chrome, Edge 또는 Safari에서 [http://localhost:8765](http://localhost:8765)를 엽니다.
+VS Code의 Simple Browser가 있는 경우에도 접속할 수 있습니다. 별도 앱 창은 자동으로 열리지 않습니다.
+서버가 실행되는 터미널은 열어 두고 종료할 때 Ctrl+C를 누릅니다.
+
+예제 파일은 이미 포함되어 있습니다. 새로 만들려면 가상환경 Python으로 `make_example.py`를 실행합니다(기존 예제 파일을 덮어쓸 수 있음).
+자신의 모델은 `python server.py "model.inp"`로 실행합니다(가상환경 활성화 상태 기준).
+`--no-autorun`을 주면 SWMM처럼 수동 실행(F5)만 합니다.
+
+### 오류 해결
+
+| 증상 | 해결 |
+|---|---|
+| macOS: `zsh: killed`, `Code Signature Invalid` | Python 3.12 가상환경 사용 및 requirements.txt의 SWMM Toolkit 0.16.0 설치 |
+| `ModuleNotFoundError` (networkx, matplotlib, plotly 등) | 가상환경 Python으로 `python -m pip install -r requirements.txt` 실행 |
+| 관망이나 차트가 표시되지 않음 | `python check_environment.py`에서 Plotly 검사 확인 후 서버 재시작 및 브라우저 강력 새로고침 |
+| `python: command not found` | 가상환경 활성화 또는 위 OS별 전용 Python 경로 사용 |
+| localhost 접속 실패 | 서버가 실행 중인지, 포트 번호가 맞는지 확인 |
+
+macOS ARM64에서 SWMM Toolkit 0.17.0의 일부 dylib 서명이 유효하지 않아 Python이 SIGKILL로 종료되는 사례를 실제 확인했습니다.
+0.16.0으로 변경하면 이 환경에서 정상 로딩됩니다. macOS 보안 설정을 해제할 필요는 없습니다.
+
+### 설치 검증 (개발자용)
+
+가상환경의 Python에서 다음을 실행하면 임시 예제 복사본을 사용해 실제 SWMM 계산, 관망 API, Plotly 및 GUI HTML 응답을 확인합니다.
+원본 example.inp는 수정하지 않습니다.
+
+```bash
+python smoke_test.py
+```
+
+GitHub Actions의 macOS, Windows, Linux 테스트는 push 또는 pull request 시 자동 실행됩니다.
+브라우저에서 실제 관망 렌더링은 별도로 확인합니다.
 
 ## Claude 연동 (토큰 최적)
 
 Claude는 파일을 읽지 않고 MCP 도구 6개로 모델을 다룬다. `server.py`를 띄운 상태에서 이 폴더의
-`.mcp.json`이 `mcp_server.py`를 등록한다 (`pip install mcp` 필요).
+`.mcp.json`이 `mcp_server.py`를 등록한다 (requirements.txt에 포함). Claude Code는 가상환경을 활성화한 동일 터미널에서 시작해야 `.mcp.json`의 `python` 명령이 해당 환경을 사용합니다.
 
 | 도구 | 역할 |
 |---|---|
@@ -81,6 +184,9 @@ largest flood changes elsewhere: J10_19 2.315→2.323, ...
 | `static/` | GUI (index.html, app.js, style.css) |
 | `CLAUDE.md` | Claude가 모델을 수정할 때 지킬 규칙 |
 | `make_example.py` | 예제 모델 생성 |
+| `requirements.txt` | 실행 및 MCP 의존성 |
+| `setup_mac.sh`, `setup_windows.bat` | OS별 자동 설치 |
+| `check_environment.py` | SWMM 엔진 및 GUI 의존성 검사 |
 
 ## 현재 한계
 
@@ -91,4 +197,4 @@ largest flood changes elsewhere: J10_19 2.315→2.323, ...
 
 ## 라이선스
 
-MIT. EPA SWMM은 미국 환경보호청(EPA)의 프로그램이며, 이 프로젝트는 EPA와 관련 없는 독립 오픈소스다.
+MIT. EPA SWMM은 미국 환경보호청(EPA)의 프로그램이며, 이 프로젝트는 EPA와 관련 없는 독립 프로젝트입니다.
