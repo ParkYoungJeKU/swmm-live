@@ -10,8 +10,6 @@ A live web GUI for EPA SWMM that you and an AI agent (Claude) edit together.
 
 [Watch or download the MP4 recording](docs/demo.mp4)
 
-![SWMM Live screenshot](docs/screenshot.webp)
-
 ## System architecture
 
 ![SWMM Live architecture](docs/pipeline.svg)
