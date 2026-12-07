@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>SWMM Live</title>
+<link rel="stylesheet" href="style.css">
+<script src="plotly.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <div id="titlebar"><span class="appicon">≋</span><span id="wintitle">SWMM Live</span></div>
+
+  <!-- 메뉴 -->
+  <div id="menubar">
+    <div class="menu"><span>File</span><div class="drop">
+      <a data-cmd="reload">Reload from Disk</a>
+      <a data-cmd="exportInp">Download .inp</a>
+    </div></div>
+    <div class="menu"><span>Edit</span><div class="drop">
+      <a data-cmd="mode:select">Select Object</a>
+      <a data-cmd="find">Find Object...</a>
+      <hr><a data-cmd="delete">Delete Selected <i>Del</i></a>
+    </div></div>
+    <div class="menu"><span>View</span><div class="drop">
+      <a data-cmd="zoomFull">Full Extent</a>
+      <hr><a data-cmd="toggle:subLabels">Subcatchment IDs</a>
+      <a data-cmd="toggle:nodeLabels">Node IDs</a>
+      <a data-cmd="toggle:linkLabels">Link IDs</a>
+      <a data-cmd="toggle:legends">Legends</a>
+      <a data-cmd="toggle:arrows">Flow Direction Arrows</a>
+    </div></div>
+    <div class="menu"><span>Project</span><div class="drop">
+      <a data-cmd="sec:TITLE">Title/Notes</a>
+      <a data-cmd="options">Simulation Options...</a>
+      <a data-cmd="details">Details (All Sections)...</a>
+      <hr><a data-cmd="run">Run Simulation <i>F5</i></a>
+      <a data-cmd="autorun">Auto-Run after Edits</a>
+    </div></div>
+    <div class="menu"><span>Report</span><div class="drop">
+      <a data-cmd="status">Status</a>
+      <a data-cmd="summary">Summary</a>
+      <hr><a data-cmd="graph:profile">Graph ▸ Profile</a>
+      <a data-cmd="graph:ts">Graph ▸ Time Series</a>
+      <a data-cmd="graph:scatter">Graph ▸ Scatter</a>
+      <a data-cmd="table">Table ▸ by Object</a>
+    </div></div>
+    <div class="menu"><span>Window</span><div class="drop">
+      <a data-cmd="closeAll">Close All</a>
+    </div></div>
+    <div class="menu"><span>Help</span><div class="drop">
+      <a data-cmd="help">How to Use</a>
+    </div></div>
+  </div>
+
+  <!-- 툴바 -->
+  <div id="toolbar">
+    <button data-cmd="run" title="Run Simulation (F5)" class="tb run"><svg viewBox="0 0 16 16"><path d="M9 1 3 9h4l-1 6 6-8H8z" fill="#e2b400" stroke="#7a5d00" stroke-width=".8"/></svg></button>
+    <button data-cmd="status" title="Status Report" class="tb"><svg viewBox="0 0 16 16"><rect x="3" y="1.5" width="10" height="13" fill="#fff" stroke="#444"/><path d="M5 5h6M5 7.5h6M5 10h4" stroke="#444"/></svg></button>
+    <button data-cmd="summary" title="Summary Results" class="tb"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#444"/><path d="M1.5 6h13M1.5 9.5h13M6 2.5v11" stroke="#444"/></svg></button>
+    <button data-cmd="graph:profile" title="Profile Plot" class="tb"><svg viewBox="0 0 16 16"><path d="M1 4l5 3 4 2 5 2v3H1z" fill="#9cc3ff" stroke="#235"/><path d="M1 3l14 6" stroke="#6b4b2b"/></svg></button>
+    <button data-cmd="graph:ts" title="Time Series Plot" class="tb"><svg viewBox="0 0 16 16"><path d="M1 14h14M2 14V2" stroke="#444"/><path d="M2 12 5 7l3 3 3-6 4 4" fill="none" stroke="#c00" stroke-width="1.4"/></svg></button>
+    <button data-cmd="graph:scatter" title="Scatter Plot" class="tb"><svg viewBox="0 0 16 16"><path d="M1 14h14M2 14V2" stroke="#444"/><g fill="#06c"><circle cx="5" cy="10" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="11" cy="5" r="1.2"/><circle cx="12" cy="9" r="1.2"/></g></svg></button>
+    <button data-cmd="table" title="Table by Object" class="tb"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#444"/><path d="M1.5 5.5h13M1.5 8.5h13M1.5 11h13M5.5 2.5v11" stroke="#888"/></svg></button>
+    <span class="sep"></span>
+    <button data-cmd="mode:select" title="Select Object" class="tb mode on" data-mode="select"><svg viewBox="0 0 16 16"><path d="M3 1v12l3-3 2 5 2-1-2-5h4z" fill="#fff" stroke="#000"/></svg></button>
+    <button data-cmd="zoomFull" title="Full Extent" class="tb"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="#fff" stroke="#000"/><path d="M10.3 10.3 15 15" stroke="#000" stroke-width="2"/><path d="M5 7h4M7 5v4" stroke="#000"/></svg></button>
+    <span class="sep"></span>
+    <button data-cmd="mode:add-raingage" title="Add Rain Gage" class="tb mode" data-mode="add-raingage"><svg viewBox="0 0 16 16"><path d="M3 7a5 3 0 0 1 10 0z" fill="#3a7bd5"/><path d="M8 7v6a1.5 1.5 0 0 1-3 0" fill="none" stroke="#000"/></svg></button>
+    <button data-cmd="mode:add-subcatchment" title="Add Subcatchment" class="tb mode" data-mode="add-subcatchment"><svg viewBox="0 0 16 16"><path d="M2 4 9 2l5 5-3 7-8-2z" fill="#e8f0d8" stroke="#000"/><circle cx="8" cy="8" r="1" /></svg></button>
+    <button data-cmd="mode:add-junction" title="Add Junction" class="tb mode" data-mode="add-junction"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.5" fill="#fff" stroke="#000" stroke-width="1.3"/></svg></button>
+    <button data-cmd="mode:add-outfall" title="Add Outfall" class="tb mode" data-mode="add-outfall"><svg viewBox="0 0 16 16"><path d="M3 4h10L8 12z" fill="#fff" stroke="#000" stroke-width="1.2"/></svg></button>
+    <button data-cmd="mode:add-divider" title="Add Flow Divider (needs Diverted Link)" class="tb mode" data-mode="add-divider"><svg viewBox="0 0 16 16"><path d="M8 3l5 5-5 5-5-5z" fill="#fff" stroke="#000" stroke-width="1.2"/></svg></button>
+    <button data-cmd="mode:add-storage" title="Add Storage Unit" class="tb mode" data-mode="add-storage"><svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" fill="#fff" stroke="#000" stroke-width="1.2"/></svg></button>
+    <button data-cmd="mode:add-conduit" title="Add Conduit" class="tb mode" data-mode="add-conduit"><svg viewBox="0 0 16 16"><path d="M2 13 14 3" stroke="#000" stroke-width="2"/></svg></button>
+    <button data-cmd="mode:add-pump" title="Add Pump" class="tb mode" data-mode="add-pump"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4" fill="#fff" stroke="#000"/><path d="M8 4v8M2 8h2M12 8h2" stroke="#000"/></svg></button>
+    <button data-cmd="mode:add-orifice" title="Add Orifice" class="tb mode" data-mode="add-orifice"><svg viewBox="0 0 16 16"><path d="M1 8h4M11 8h4" stroke="#000" stroke-width="1.5"/><rect x="5" y="5" width="6" height="6" fill="#fff" stroke="#000"/><circle cx="8" cy="8" r="1.6"/></svg></button>
+    <button data-cmd="mode:add-weir" title="Add Weir" class="tb mode" data-mode="add-weir"><svg viewBox="0 0 16 16"><path d="M1 8h4M11 8h4" stroke="#000" stroke-width="1.5"/><path d="M5 5h6v6H5z" fill="#fff" stroke="#000"/><path d="M5 8h6" stroke="#000"/></svg></button>
+    <button data-cmd="mode:add-outlet" title="Add Outlet" class="tb mode" data-mode="add-outlet"><svg viewBox="0 0 16 16"><path d="M1 8h4M11 8h4" stroke="#000" stroke-width="1.5"/><path d="M5 5l6 3-6 3z" fill="#fff" stroke="#000"/></svg></button>
+    <span class="sep"></span>
+    <button data-cmd="delete" title="Delete Selected (Del)" class="tb"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="#c00" stroke-width="2"/></svg></button>
+    <span id="modehint"></span>
+  </div>
+
+  <div id="body">
+    <!-- 브라우저 패널 -->
+    <div id="browser">
+      <div class="tabs"><span class="tab on" data-tab="project">Project</span><span class="tab" data-tab="map">Map</span></div>
+      <div id="tab-project" class="tabpage on">
+        <div id="tree"></div>
+        <div class="listhead"><span id="listtitle">&nbsp;</span>
+          <span class="listbtns">
+            <button id="btnAdd" title="Add">+</button><button id="btnEdit" title="Edit">✎</button><button id="btnDel" title="Delete">✕</button>
+          </span></div>
+        <select id="itemlist" size="10"></select>
+      </div>
+      <div id="tab-map" class="tabpage">
+        <fieldset><legend>Themes</legend>
+          <label>Subcatchments<select id="themeSub"></select></label>
+          <label>Nodes<select id="themeNode"></select></label>
+          <label>Links<select id="themeLink"></select></label>
+        </fieldset>
+        <fieldset><legend>Time Period</legend>
+          <label>Date<span class="row"><select id="tpDate"></select></span></label>
+          <label>Time of Day<span class="row"><button class="sm" data-step="-1">◀</button><select id="tpTime"></select><button class="sm" data-step="1">▶</button></span></label>
+          <label>Elapsed Time<span class="row"><input type="range" id="tpSlider" min="0" value="0"></span><span id="tpElapsed" class="mono"></span></label>
+        </fieldset>
+        <fieldset><legend>Animator</legend>
+          <span class="row"><button id="anRew" class="sm">⏮</button><button id="anPlay" class="sm">▶</button><button id="anStop" class="sm">■</button><input type="range" id="anSpeed" min="1" max="10" value="5" title="Speed"></span>
+        </fieldset>
+      </div>
+    </div>
+    <div id="splitter"></div>
+
+    <!-- 지도 + MDI 창 영역 -->
+    <div id="workspace">
+      <div class="win map-win" id="mapwin">
+        <div class="wtitle">Study Area Map</div>
+        <div id="mapwrap"><div id="map"></div><div id="legends"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="statusbar">
+    <span id="sbLength">Auto-Length: On</span>
+    <span id="sbOffsets">Offsets: Depth</span>
+    <span id="sbUnits">Flow Units: CMS</span>
+    <span id="sbRun"><i class="dot"></i><b>…</b></span>
+    <span id="sbAuto"></span>
+    <span class="grow"></span>
+    <span id="sbXY">X,Y:</span>
+  </div>
+</div>
+
+<!-- 속성 편집기 -->
+<div class="win float" id="propwin" style="display:none">
+  <div class="wtitle"><span id="propTitle">Property Editor</span><span class="wclose" data-close="propwin">✕</span></div>
+  <div class="propbody"><table id="proptable"><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody></tbody></table></div>
+  <div id="prophint" class="hint"></div>
+</div>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

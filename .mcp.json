@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "swmm-live": {
+      "command": "python",
+      "args": ["mcp_server.py"],
+      "env": { "SWMM_LIVE_URL": "http://localhost:8765" }
+    }
+  }
+}

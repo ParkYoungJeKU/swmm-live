@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.out
+*.rpt
+*.check.inp
+*.zip
+.DS_Store
+.venv/
+venv/
