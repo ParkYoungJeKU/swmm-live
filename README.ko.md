@@ -12,13 +12,7 @@ GUI에서 고쳐도 Claude(또는 텍스트 편집기)가 고쳐도 같은 화�
 
 [MP4 영상 보기 또는 다운로드](docs/demo.mp4)
 
-## Screenshots
-
-![SWMM Live 실행 화면 — 관망, 상태 보고서, 시계열 및 종단도](docs/screenshot.webp)
-
-예제 관망의 실제 시뮬레이션 실행 화면: 관망 지도, Status Report, Time Series Plot, Profile Plot.
-
-### 결과 색상 표시 (Thematic Map)
+## 결과 색상 표시 (Thematic Map)
 
 시뮬레이션 실행 후 왼쪽 패널의 **Map → Themes**에서 Nodes의 Depth/Head/Flooding 또는 Links의 Flow/Velocity/Capacity 등을 선택합니다.
 Time Period 및 Animator로 시간별 결과를 확인하고, 범례를 클릭해 색상 구간을 변경할 수 있습니다.
