@@ -1,5 +1,6 @@
 """Run a fresh example simulation and verify the HTTP resources used by the GUI."""
 import json
+import os
 import shutil
 import socket
 import subprocess
@@ -24,6 +25,8 @@ def main():
             proc = subprocess.Popen(
                 [sys.executable, "-u", str(ROOT / "server.py"), str(model), "--port", str(port)],
                 cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+                # Exercise the original Windows redirected-output failure on every OS.
+                env={**os.environ, "PYTHONIOENCODING": "cp1252"},
             )
             try:
                 deadline = time.monotonic() + 90
@@ -50,7 +53,7 @@ def main():
                 print("PASS: fresh SWMM simulation, network API, Plotly and GUI HTML")
             except Exception:
                 log.seek(0)
-                print(log.read().decode(errors="replace"), file=sys.stderr)
+                print(log.read().decode("utf-8", errors="replace"), file=sys.stderr)
                 raise
             finally:
                 proc.terminate()

@@ -11,6 +11,7 @@ import json
 import math
 import os
 import re
+import sys
 import threading
 import time
 import traceback
@@ -21,6 +22,11 @@ from urllib.parse import parse_qs, urlparse
 
 # Check native imports in a subprocess before loading them in the server.
 if __name__ == "__main__":
+    # Redirected Windows streams may default to cp1252, which cannot encode Korean.
+    # Use UTF-8 for logs without changing the model file encoding.
+    for stream in (sys.stdout, sys.stderr):
+        if stream is not None and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     from check_environment import check
     if not check():
         raise SystemExit(1)
